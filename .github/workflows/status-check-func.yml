@@ -1,0 +1,9 @@
+name: Status check functions
+on: push
+jobs:
+  fail:
+    runs-on: ubuntu-latest
+    steps:
+     - run: exit 1   # 終了ステータスを失敗にする
+     - run: echo "Hello"   
+      if: ${{failure()}{}   # 前のステップが失敗した場合にのみ実行される
